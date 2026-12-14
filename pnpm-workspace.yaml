@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+packages:
+  - .
+permissions:
+  '@tanstack/devtools-vite':
+    skills: true
+  '@tanstack/react-router':
+    skills: false
+  '@tanstack/router-plugin':
+    skills: true

@@ -1,0 +1,19 @@
+{
+  "bundler": "vite",
+  "projectName": "my-app",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "pnpm",
+  "includeExamples": false,
+  "projectPreset": "default",
+  "routerOnly": true,
+  "addOnOptions": {},
+  "git": false,
+  "install": true,
+  "intent": true,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "biome"
+  ]
+}
