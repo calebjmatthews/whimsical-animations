@@ -10,33 +10,44 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ParticlesParticleGenerationRouteImport } from './routes/particles/particleGeneration'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParticlesParticleGenerationRoute =
+  ParticlesParticleGenerationRouteImport.update({
+    id: '/particles/particleGeneration',
+    path: '/particles/particleGeneration',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/particles/particleGeneration': typeof ParticlesParticleGenerationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/particles/particleGeneration': typeof ParticlesParticleGenerationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/particles/particleGeneration': typeof ParticlesParticleGenerationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/particles/particleGeneration'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/particles/particleGeneration'
+  id: '__root__' | '/' | '/particles/particleGeneration'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ParticlesParticleGenerationRoute: typeof ParticlesParticleGenerationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +59,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/particles/particleGeneration': {
+      id: '/particles/particleGeneration'
+      path: '/particles/particleGeneration'
+      fullPath: '/particles/particleGeneration'
+      preLoaderRoute: typeof ParticlesParticleGenerationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ParticlesParticleGenerationRoute: ParticlesParticleGenerationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

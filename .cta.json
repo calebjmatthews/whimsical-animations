@@ -1,6 +1,6 @@
 {
   "bundler": "vite",
-  "projectName": "my-app",
+  "projectName": "whimsical-animations",
   "mode": "file-router",
   "typescript": true,
   "packageManager": "pnpm",
