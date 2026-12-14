@@ -1,11 +1,13 @@
+import Container from '#/components/Container/Container';
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({ component: Home })
 
 function Home() {
   return (
-    <section>
-      <h1>{`Whimsical Animations`}</h1>
+    <Container>
+      <h1>{`Whimsically Animated`}</h1>
+      <p>{`Following along with the `}<a href="https://courses.joshwcomeau.com/wham">{`Whimsical Animation`}</a>{` course by Josh W. Comeau.`}</p>
       <ol>
         <li>
           {`Particles`}
@@ -16,6 +18,6 @@ function Home() {
           </ol>
         </li>
       </ol>
-    </section>
+    </Container>
   )
 }

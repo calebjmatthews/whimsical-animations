@@ -1,0 +1,28 @@
+.primaryLayout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+.navbar {
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--s-container-width);
+  height: var(--s-navbar-height);
+  padding-block: var(--s-padding-medium);
+  text-shadow: var(--shadow-text);
+
+  a {
+    text-decoration: none;
+    color: var(--c-white);
+  }
+}
+
+.footerSpacer {
+  height: var(--s-navbar-height);
+}

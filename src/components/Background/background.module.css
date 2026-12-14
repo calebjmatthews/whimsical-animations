@@ -1,0 +1,24 @@
+.background {
+  z-index: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: linear-gradient(
+    45deg,
+    hsl(192deg 100% 20%) 0%,
+    hsl(189deg 100% 22%) 8%,
+    hsl(185deg 100% 23%) 17%,
+    hsl(179deg 100% 23%) 25%,
+    hsl(172deg 100% 25%) 33%,
+    hsl(164deg 100% 28%) 42%,
+    hsl(155deg 88% 32%) 50%,
+    hsl(127deg 42% 44%) 58%,
+    hsl(96deg 48% 45%) 67%,
+    hsl(76deg 63% 42%) 75%,
+    hsl(61deg 86% 38%) 83%,
+    hsl(50deg 100% 42%) 92%,
+    hsl(42deg 100% 50%) 100%
+  );
+}
