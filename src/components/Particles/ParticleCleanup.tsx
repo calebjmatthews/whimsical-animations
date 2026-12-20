@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import ParticleButton from '../ParticleButton/ParticleButton';
+import LikeButton from '../LikeButton/LikeButton';
 import range from '#/utils/range';
 const FADE_DURATION = 1200;
 
@@ -46,7 +46,7 @@ const ParticleCleanup = () => {
     }
   }, [state]);
 
-  return <ParticleButton />;
+  return <LikeButton />;
 };
 
 export default ParticleCleanup;

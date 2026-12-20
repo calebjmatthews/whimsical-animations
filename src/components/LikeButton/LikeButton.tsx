@@ -1,6 +1,6 @@
-import styles from './particleButton.module.css';
+import styles from './likeButton.module.css';
 
-const ParticleButton = () => {
+const LikeButton = () => {
   return (
     <button id="particleButton" className={styles.particleButton}>
       <svg
@@ -21,4 +21,4 @@ const ParticleButton = () => {
   );
 };
 
-export default ParticleButton;
+export default LikeButton;

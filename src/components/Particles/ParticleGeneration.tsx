@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import ParticleButton from '../ParticleButton/ParticleButton';
+import LikeButton from '../LikeButton/LikeButton';
 import range from '#/utils/range';
 
 const ParticleGeneration = () => {
@@ -39,7 +39,7 @@ const ParticleGeneration = () => {
     }
   }, [state]);
 
-  return <ParticleButton />;
+  return <LikeButton />;
 };
 
 export default ParticleGeneration;
