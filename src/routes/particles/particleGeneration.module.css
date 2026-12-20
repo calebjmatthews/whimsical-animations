@@ -1,0 +1,9 @@
+.darkWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--s-padding-large);
+  border-radius: var(--s-padding-small);
+  background-color: var(--c-grey-dark);
+}

@@ -9,6 +9,7 @@ html {
   --c-grey: hsl(60, 5%, 56%);
   --c-grey-light: hsl(60, 14%, 83%);
   --c-white: hsl(60deg 100% 98.59%);
+  --c-red: oklch(0.65 0.3 19.41);
   
   --s-font-medium: 0.625rem;
   --s-font-medium-large: 0.75rem;
