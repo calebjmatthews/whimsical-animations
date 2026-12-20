@@ -13,7 +13,10 @@ function Home() {
           {`Particles`}
           <ol>
             <li>
-              <a href="/particles/particleGeneration">{`Particle Generation`}</a>
+              <a href="/particles/particle-generation">{`Particle Generation`}</a>
+            </li>
+            <li>
+              <a href="/particles/particle-cleanup">{`Particle Cleanup`}</a>
             </li>
           </ol>
         </li>

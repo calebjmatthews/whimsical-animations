@@ -1,43 +1,6 @@
-import { useEffect, useState } from 'react';
 import styles from './particleButton.module.css';
-import range from '#/utils/range';
 
 const ParticleButton = () => {
-  const [state, setState] = useState('clean');
-
-  useEffect(() => {
-    if (state === 'clean') {
-      setState('init');
-    }
-    else if (state === 'init') {
-      const btn = document.querySelector('#particleButton');
-      if (!btn) return;
-
-      btn.addEventListener('click', () => {
-        btn.classList.toggle('liked');
-
-        const isLiked = btn.classList.contains('liked');
-
-        // Bail out early if the user is *undoing* their like.
-        // No particles in this case.
-        if (!isLiked) {
-          return;
-        }
-
-        // PARTICLE MAGIC HERE ✨
-        range(5).forEach(() => {
-          const particle = document.createElement('span');
-          particle.classList.add('particle');
-
-          particle.style.top = `${Math.random() * 100}%`;
-          particle.style.left = `${Math.random() * 100}%`;
-
-          btn.appendChild(particle);
-        });
-      });
-    }
-  }, [state]);
-
   return (
     <button id="particleButton" className={styles.particleButton}>
       <svg

@@ -10,43 +10,59 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ParticlesParticleGenerationRouteImport } from './routes/particles/particleGeneration'
+import { Route as ParticlesParticleCleanupRouteImport } from './routes/particles/particle-cleanup'
+import { Route as ParticlesParticleGenerationRouteImport } from './routes/particles/particle-generation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParticlesParticleCleanupRoute =
+  ParticlesParticleCleanupRouteImport.update({
+    id: '/particles/particle-cleanup',
+    path: '/particles/particle-cleanup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ParticlesParticleGenerationRoute =
   ParticlesParticleGenerationRouteImport.update({
-    id: '/particles/particleGeneration',
-    path: '/particles/particleGeneration',
+    id: '/particles/particle-generation',
+    path: '/particles/particle-generation',
     getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/particles/particleGeneration': typeof ParticlesParticleGenerationRoute
+  '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
+  '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/particles/particleGeneration': typeof ParticlesParticleGenerationRoute
+  '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
+  '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/particles/particleGeneration': typeof ParticlesParticleGenerationRoute
+  '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
+  '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/particles/particleGeneration'
+  fullPaths:
+    '/' | '/particles/particle-cleanup' | '/particles/particle-generation'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/particles/particleGeneration'
-  id: '__root__' | '/' | '/particles/particleGeneration'
+  to: '/' | '/particles/particle-cleanup' | '/particles/particle-generation'
+  id:
+    | '__root__'
+    | '/'
+    | '/particles/particle-cleanup'
+    | '/particles/particle-generation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ParticlesParticleCleanupRoute: typeof ParticlesParticleCleanupRoute
   ParticlesParticleGenerationRoute: typeof ParticlesParticleGenerationRoute
 }
 
@@ -59,10 +75,17 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/particles/particleGeneration': {
-      id: '/particles/particleGeneration'
-      path: '/particles/particleGeneration'
-      fullPath: '/particles/particleGeneration'
+    '/particles/particle-cleanup': {
+      id: '/particles/particle-cleanup'
+      path: '/particles/particle-cleanup'
+      fullPath: '/particles/particle-cleanup'
+      preLoaderRoute: typeof ParticlesParticleCleanupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/particles/particle-generation': {
+      id: '/particles/particle-generation'
+      path: '/particles/particle-generation'
+      fullPath: '/particles/particle-generation'
       preLoaderRoute: typeof ParticlesParticleGenerationRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -71,6 +94,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ParticlesParticleCleanupRoute: ParticlesParticleCleanupRoute,
   ParticlesParticleGenerationRoute: ParticlesParticleGenerationRoute,
 }
 export const routeTree = rootRouteImport
