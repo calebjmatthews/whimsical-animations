@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import ParticleButton from '../ParticleButton/ParticleButton';
 import range from '#/utils/range';
 
-const Particles1 = () => {
+const ParticleGeneration = () => {
   const [state, setState] = useState('clean');
 
   useEffect(() => {
@@ -43,4 +43,4 @@ const Particles1 = () => {
   return <ParticleButton />;
 };
 
-export default Particles1;
+export default ParticleGeneration;
