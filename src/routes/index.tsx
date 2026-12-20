@@ -13,6 +13,7 @@ function Home() {
         <a href="/particles/particle-generation">{`1.0. Particle Generation`}</a>
         <a href="/particles/particle-cleanup">{`1.1. Particle Cleanup`}</a>
         <a href="/particles/starry-night">{`1.2.1. Starry Night`}</a>
+        <a href="/particles/shimmer-particle">{`1.2.2. Shimmer Particle`}</a>
       </section>
     </Container>
   )

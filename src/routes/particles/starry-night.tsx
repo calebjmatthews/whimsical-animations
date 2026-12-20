@@ -10,9 +10,9 @@ export const Route = createFileRoute('/particles/starry-night')({
 function RouteComponent() {
   return (
     <Container>
-      <h1>{`1.3. Starry Night`}</h1>
+      <h1>{`1.2.1 Starry Night`}</h1>
       <p>Course link: <a href="https://courses.joshwcomeau.com/wham/01-particles/01.02-initial-exercises">{`https://courses.joshwcomeau.com/wham/01-particles/01.02-initial-exercises`}</a></p>
-      <p>An exercise to fade in star particles randomly positioned across the viewport on button click.</p>
+      <p>An exercise to fade in star particles randomly positioned across the viewport on button click. Background gradient transition is mine, for fun.</p>
       <div className='wrapper'>
         <StarryNight />
       </div>

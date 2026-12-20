@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ParticlesParticleCleanupRouteImport } from './routes/particles/particle-cleanup'
 import { Route as ParticlesParticleGenerationRouteImport } from './routes/particles/particle-generation'
+import { Route as ParticlesShimmerParticleRouteImport } from './routes/particles/shimmer-particle'
 import { Route as ParticlesStarryNightRouteImport } from './routes/particles/starry-night'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,6 +32,12 @@ const ParticlesParticleGenerationRoute =
     path: '/particles/particle-generation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ParticlesShimmerParticleRoute =
+  ParticlesShimmerParticleRouteImport.update({
+    id: '/particles/shimmer-particle',
+    path: '/particles/shimmer-particle',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ParticlesStarryNightRoute = ParticlesStarryNightRouteImport.update({
   id: '/particles/starry-night',
   path: '/particles/starry-night',
@@ -41,12 +48,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
+  '/particles/shimmer-particle': typeof ParticlesShimmerParticleRoute
   '/particles/starry-night': typeof ParticlesStarryNightRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
+  '/particles/shimmer-particle': typeof ParticlesShimmerParticleRoute
   '/particles/starry-night': typeof ParticlesStarryNightRoute
 }
 export interface FileRoutesById {
@@ -54,6 +63,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
+  '/particles/shimmer-particle': typeof ParticlesShimmerParticleRoute
   '/particles/starry-night': typeof ParticlesStarryNightRoute
 }
 export interface FileRouteTypes {
@@ -62,18 +72,21 @@ export interface FileRouteTypes {
     | '/'
     | '/particles/particle-cleanup'
     | '/particles/particle-generation'
+    | '/particles/shimmer-particle'
     | '/particles/starry-night'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/particles/particle-cleanup'
     | '/particles/particle-generation'
+    | '/particles/shimmer-particle'
     | '/particles/starry-night'
   id:
     | '__root__'
     | '/'
     | '/particles/particle-cleanup'
     | '/particles/particle-generation'
+    | '/particles/shimmer-particle'
     | '/particles/starry-night'
   fileRoutesById: FileRoutesById
 }
@@ -81,6 +94,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ParticlesParticleCleanupRoute: typeof ParticlesParticleCleanupRoute
   ParticlesParticleGenerationRoute: typeof ParticlesParticleGenerationRoute
+  ParticlesShimmerParticleRoute: typeof ParticlesShimmerParticleRoute
   ParticlesStarryNightRoute: typeof ParticlesStarryNightRoute
 }
 
@@ -107,6 +121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParticlesParticleGenerationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/particles/shimmer-particle': {
+      id: '/particles/shimmer-particle'
+      path: '/particles/shimmer-particle'
+      fullPath: '/particles/shimmer-particle'
+      preLoaderRoute: typeof ParticlesShimmerParticleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/particles/starry-night': {
       id: '/particles/starry-night'
       path: '/particles/starry-night'
@@ -121,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ParticlesParticleCleanupRoute: ParticlesParticleCleanupRoute,
   ParticlesParticleGenerationRoute: ParticlesParticleGenerationRoute,
+  ParticlesShimmerParticleRoute: ParticlesShimmerParticleRoute,
   ParticlesStarryNightRoute: ParticlesStarryNightRoute,
 }
 export const routeTree = rootRouteImport
