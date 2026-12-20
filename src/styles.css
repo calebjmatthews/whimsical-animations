@@ -73,6 +73,16 @@ button {
   cursor: pointer;
 }
 
+.link-section {
+  h2 {
+    margin-bottom: var(--s-padding-medium);
+  }
+  a {
+    display: block;
+    padding-left: var(--s-padding-very-large);
+  }
+}
+
 .wrapper {
   display: flex;
   align-items: center;

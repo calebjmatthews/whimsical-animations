@@ -8,22 +8,12 @@ function Home() {
     <Container>
       <h1>{`Whimsically Animated`}</h1>
       <p>{`Following along with the `}<a href="https://courses.joshwcomeau.com/wham">{`Whimsical Animation`}</a>{` course by Josh W. Comeau.`}</p>
-      <ol>
-        <li>
-          {`Particles`}
-          <ol>
-            <li>
-              <a href="/particles/particle-generation">{`Particle Generation`}</a>
-            </li>
-            <li>
-              <a href="/particles/particle-cleanup">{`Particle Cleanup`}</a>
-            </li>
-            <li>
-              <a href="/particles/starry-night">{`Starry Night`}</a>
-            </li>
-          </ol>
-        </li>
-      </ol>
+      <section className='link-section'>
+        <h2>1. Particles</h2>
+        <a href="/particles/particle-generation">{`1.0. Particle Generation`}</a>
+        <a href="/particles/particle-cleanup">{`1.1. Particle Cleanup`}</a>
+        <a href="/particles/starry-night">{`1.2.1. Starry Night`}</a>
+      </section>
     </Container>
   )
 }
