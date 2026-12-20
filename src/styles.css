@@ -5,7 +5,7 @@
 html {
   --c-black: hsl(0, 7%, 14%);
   --c-black-translucent: hsla(0, 7%, 14%, 0.883);
-  --c-grey-dark: hsl(0, 4%, 38%);
+  --c-grey-dark: hsl(0deg 5.96% 20.76%);;
   --c-grey: hsl(60, 5%, 56%);
   --c-grey-light: hsl(60, 14%, 83%);
   --c-white: hsl(60deg 100% 98.59%);

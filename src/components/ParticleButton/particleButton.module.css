@@ -43,6 +43,9 @@
   border-radius: 50%;
   background: white;
   animation: fadeOut 1000ms forwards;
+
+  /* 👇 Containment fix from https://courses.joshwcomeau.com/wham/01-particles/02-containment-strategies 👇 */
+  transform: translate(-50%, -50%);
 }
 
 .visuallyHidden:not(:focus):not(:active) {
