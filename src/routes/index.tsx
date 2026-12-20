@@ -18,6 +18,9 @@ function Home() {
             <li>
               <a href="/particles/particle-cleanup">{`Particle Cleanup`}</a>
             </li>
+            <li>
+              <a href="/particles/starry-night">{`Starry Night`}</a>
+            </li>
           </ol>
         </li>
       </ol>

@@ -62,12 +62,30 @@ body {
   margin: 0;
 }
 
-.dark-wrapper {
+button {
+  font-size: 1rem;
+  padding-block: var(--s-padding-medium); 
+  padding-inline: var(--s-padding-large); 
+  border: none;
+  border-radius: var(--s-padding-medium);
+  background-color: var(--c-grey-dark);
+  color: white;
+  cursor: pointer;
+}
+
+.wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   padding: var(--s-padding-large);
+}
+
+.wrapper-dark {
   border-radius: var(--s-padding-small);
   background-color: var(--c-grey-dark);
+}
+
+.reveal {
+  opacity: 1;
 }

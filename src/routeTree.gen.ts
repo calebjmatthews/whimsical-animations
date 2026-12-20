@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ParticlesParticleCleanupRouteImport } from './routes/particles/particle-cleanup'
 import { Route as ParticlesParticleGenerationRouteImport } from './routes/particles/particle-generation'
+import { Route as ParticlesStarryNightRouteImport } from './routes/particles/starry-night'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,40 +31,57 @@ const ParticlesParticleGenerationRoute =
     path: '/particles/particle-generation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ParticlesStarryNightRoute = ParticlesStarryNightRouteImport.update({
+  id: '/particles/starry-night',
+  path: '/particles/starry-night',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
+  '/particles/starry-night': typeof ParticlesStarryNightRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
+  '/particles/starry-night': typeof ParticlesStarryNightRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
+  '/particles/starry-night': typeof ParticlesStarryNightRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/particles/particle-cleanup' | '/particles/particle-generation'
+    | '/'
+    | '/particles/particle-cleanup'
+    | '/particles/particle-generation'
+    | '/particles/starry-night'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/particles/particle-cleanup' | '/particles/particle-generation'
+  to:
+    | '/'
+    | '/particles/particle-cleanup'
+    | '/particles/particle-generation'
+    | '/particles/starry-night'
   id:
     | '__root__'
     | '/'
     | '/particles/particle-cleanup'
     | '/particles/particle-generation'
+    | '/particles/starry-night'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ParticlesParticleCleanupRoute: typeof ParticlesParticleCleanupRoute
   ParticlesParticleGenerationRoute: typeof ParticlesParticleGenerationRoute
+  ParticlesStarryNightRoute: typeof ParticlesStarryNightRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -89,6 +107,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParticlesParticleGenerationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/particles/starry-night': {
+      id: '/particles/starry-night'
+      path: '/particles/starry-night'
+      fullPath: '/particles/starry-night'
+      preLoaderRoute: typeof ParticlesStarryNightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -96,6 +121,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ParticlesParticleCleanupRoute: ParticlesParticleCleanupRoute,
   ParticlesParticleGenerationRoute: ParticlesParticleGenerationRoute,
+  ParticlesStarryNightRoute: ParticlesStarryNightRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

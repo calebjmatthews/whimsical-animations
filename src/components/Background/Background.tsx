@@ -1,14 +1,18 @@
 import styles from './background.module.css';
 
-const Background = (props: {
-  children?: React.ReactNode
-}) => {
-  const { children } = props;
-
+const Background = () => {
   return (
-    <div className={styles.background}>
-      {children}
-    </div>
+    <>
+      <div
+        id="background-default"
+        className={`${styles.background}
+        ${styles['background-default']}`}
+      />
+      <div
+        id="background-twilight"
+        className={`${styles.background} ${styles['background-twilight']}`}
+      />
+    </>
   );
 };
 

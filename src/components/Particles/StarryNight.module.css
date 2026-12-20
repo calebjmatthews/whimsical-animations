@@ -1,0 +1,14 @@
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.star {
+  position: fixed;
+  animation: fadeIn 1000ms;
+  pointer-events: none;
+}

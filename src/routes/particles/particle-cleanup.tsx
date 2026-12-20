@@ -13,7 +13,7 @@ function RouteComponent() {
       <h1>{`1.2. Particle Cleanup`}</h1>
       <p>Course link: <a href="https://courses.joshwcomeau.com/wham/01-particles/01.01-cleanup">{`https://courses.joshwcomeau.com/wham/01-particles/01.01-cleanup`}</a></p>
       <p>This lesson taught cleanup of previously created particle DOM nodes.</p>
-      <div className='dark-wrapper'>
+      <div className='wrapper wrapper-dark'>
         <ParticleCleanup />
       </div>
     </Container>
