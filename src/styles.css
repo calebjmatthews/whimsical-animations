@@ -73,6 +73,12 @@ button {
   cursor: pointer;
 }
 
+code {
+  padding-inline: var(--s-padding-small);
+  border-radius: var(--s-padding-small);
+  background-color: var(--c-grey-light);
+}
+
 .link-section {
   h2 {
     margin-bottom: var(--s-padding-medium);

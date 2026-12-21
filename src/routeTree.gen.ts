@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ParticlesParticleCleanupRouteImport } from './routes/particles/particle-cleanup'
+import { Route as ParticlesParticleDispersionRouteImport } from './routes/particles/particle-dispersion'
 import { Route as ParticlesParticleGenerationRouteImport } from './routes/particles/particle-generation'
 import { Route as ParticlesShimmerParticleRouteImport } from './routes/particles/shimmer-particle'
 import { Route as ParticlesStarryNightRouteImport } from './routes/particles/starry-night'
@@ -24,6 +25,12 @@ const ParticlesParticleCleanupRoute =
   ParticlesParticleCleanupRouteImport.update({
     id: '/particles/particle-cleanup',
     path: '/particles/particle-cleanup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ParticlesParticleDispersionRoute =
+  ParticlesParticleDispersionRouteImport.update({
+    id: '/particles/particle-dispersion',
+    path: '/particles/particle-dispersion',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ParticlesParticleGenerationRoute =
@@ -47,6 +54,7 @@ const ParticlesStarryNightRoute = ParticlesStarryNightRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
+  '/particles/particle-dispersion': typeof ParticlesParticleDispersionRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
   '/particles/shimmer-particle': typeof ParticlesShimmerParticleRoute
   '/particles/starry-night': typeof ParticlesStarryNightRoute
@@ -54,6 +62,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
+  '/particles/particle-dispersion': typeof ParticlesParticleDispersionRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
   '/particles/shimmer-particle': typeof ParticlesShimmerParticleRoute
   '/particles/starry-night': typeof ParticlesStarryNightRoute
@@ -62,6 +71,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/particles/particle-cleanup': typeof ParticlesParticleCleanupRoute
+  '/particles/particle-dispersion': typeof ParticlesParticleDispersionRoute
   '/particles/particle-generation': typeof ParticlesParticleGenerationRoute
   '/particles/shimmer-particle': typeof ParticlesShimmerParticleRoute
   '/particles/starry-night': typeof ParticlesStarryNightRoute
@@ -71,6 +81,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/particles/particle-cleanup'
+    | '/particles/particle-dispersion'
     | '/particles/particle-generation'
     | '/particles/shimmer-particle'
     | '/particles/starry-night'
@@ -78,6 +89,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/particles/particle-cleanup'
+    | '/particles/particle-dispersion'
     | '/particles/particle-generation'
     | '/particles/shimmer-particle'
     | '/particles/starry-night'
@@ -85,6 +97,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/particles/particle-cleanup'
+    | '/particles/particle-dispersion'
     | '/particles/particle-generation'
     | '/particles/shimmer-particle'
     | '/particles/starry-night'
@@ -93,6 +106,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ParticlesParticleCleanupRoute: typeof ParticlesParticleCleanupRoute
+  ParticlesParticleDispersionRoute: typeof ParticlesParticleDispersionRoute
   ParticlesParticleGenerationRoute: typeof ParticlesParticleGenerationRoute
   ParticlesShimmerParticleRoute: typeof ParticlesShimmerParticleRoute
   ParticlesStarryNightRoute: typeof ParticlesStarryNightRoute
@@ -112,6 +126,13 @@ declare module '@tanstack/react-router' {
       path: '/particles/particle-cleanup'
       fullPath: '/particles/particle-cleanup'
       preLoaderRoute: typeof ParticlesParticleCleanupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/particles/particle-dispersion': {
+      id: '/particles/particle-dispersion'
+      path: '/particles/particle-dispersion'
+      fullPath: '/particles/particle-dispersion'
+      preLoaderRoute: typeof ParticlesParticleDispersionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/particles/particle-generation': {
@@ -141,6 +162,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ParticlesParticleCleanupRoute: ParticlesParticleCleanupRoute,
+  ParticlesParticleDispersionRoute: ParticlesParticleDispersionRoute,
   ParticlesParticleGenerationRoute: ParticlesParticleGenerationRoute,
   ParticlesShimmerParticleRoute: ParticlesShimmerParticleRoute,
   ParticlesStarryNightRoute: ParticlesStarryNightRoute,

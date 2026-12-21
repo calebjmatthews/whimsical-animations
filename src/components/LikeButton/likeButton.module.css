@@ -1,5 +1,8 @@
 .particleButton {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 16px;
   background: transparent;
   border: none;
@@ -45,7 +48,7 @@
   animation: fadeOut 1000ms forwards;
 
   /* 👇 Containment fix from https://courses.joshwcomeau.com/wham/01-particles/02-containment-strategies 👇 */
-  transform: translate(-50%, -50%);
+  /* transform: translate(-50%, -50%); */
 }
 
 .visuallyHidden:not(:focus):not(:active) {

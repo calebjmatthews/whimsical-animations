@@ -13,7 +13,6 @@ const ParticleCleanup = () => {
     }
     else if (state === 'init') {
       const btn = document.querySelector('#particleButton');
-      console.log(`btn`, btn);
       if (!btn) return;
 
       btn.addEventListener('click', () => {
